@@ -1,0 +1,247 @@
+<!--
+  Point the Telescope (click). Fieldstop Telescopes, Sky Notes for Thursday 17 December 2026, London.
+  Tap Moon / Saturn / Jupiter / Nebula and the round eyepiece shows the real view through a 130 mm starter scope.
+
+  How the interaction works (kinetic "radio hack", no JS):
+  - Four hidden radio inputs sit at the top level of the body, right before the live block, so the live block
+    and the fallback sections are their later siblings and `~` can reach both.
+  - The live block is plain HTML inside mj-raw, wrapped in <!--[if !mso]><!-- > so classic Outlook never sees it.
+    It cannot be built from mj-section: MJML wraps every section in [if mso | IE] comments, and nested
+    conditional comments break Outlook.
+  - Gate (head mj-raw <style>): @media screen + a checked-state test with class selectors. The live block is
+    display:none inline; `.tg-r:checked ~ .tg-live` shows it and hides `.tg-fb`. Gmail (no :checked),
+    Outlook.com/new Outlook (:checked on type selectors only), classic Outlook and style-stripping clients keep
+    the fallback grid. Yahoo ignores -webkit-min-device-pixel-ratio queries, so that gate is not used.
+  - MJML strips whitespace-only text between tags inside conditional comments, so the raw block never relies on it.
+  - The comment after the closing endif stops MJML merging it into the next section's [if mso | IE] comment.
+
+  Build: see ../../MJML-NOTES.md
+-->
+<mjml lang="en">
+  <mj-head>
+    <mj-title>Point the telescope: tonight's sky, as it really looks</mj-title>
+    <mj-preview>The Moon, Saturn, Jupiter and the Orion Nebula, as they really look through a 130 mm starter telescope.&#8199;&#847;&zwnj;&nbsp;&#8199;&#847;&zwnj;&nbsp;&#8199;&#847;&zwnj;&nbsp;&#8199;&#847;&zwnj;&nbsp;&#8199;&#847;&zwnj;&nbsp;&#8199;&#847;&zwnj;&nbsp;&#8199;&#847;&zwnj;&nbsp;&#8199;&#847;&zwnj;&nbsp;</mj-preview>
+    <mj-breakpoint width="480px" />
+    <mj-attributes>
+      <mj-all font-family="Georgia, 'Times New Roman', serif" />
+      <mj-section padding="0" />
+      <mj-column padding="0" />
+      <mj-text padding="0" color="#ece6da" font-size="16px" line-height="24px" />
+      <mj-image padding="0" />
+      <mj-class name="kicker" font-family="Arial, Helvetica, sans-serif" font-size="10px" line-height="16px" font-weight="700" letter-spacing="2.5px" color="#ff6b57" />
+      <mj-class name="name" font-size="24px" line-height="28px" color="#ece6da" padding="18px 18px 0" />
+      <mj-class name="sub" font-size="14px" line-height="20px" font-style="italic" color="#a3acbb" padding="3px 18px 0" />
+      <mj-class name="facts" font-size="14px" line-height="22px" color="#ece6da" padding="14px 18px 0" />
+      <mj-class name="see" font-size="14px" line-height="21px" color="#b8c0cc" padding="10px 18px 0" />
+    </mj-attributes>
+    <mj-style>
+      @media only screen and (max-width:479px) {
+        .h1 div { font-size:34px !important; line-height:38px !important; }
+        .lede div { font-size:17px !important; line-height:26px !important; }
+      }
+    </mj-style>
+    <mj-raw>
+      <meta name="color-scheme" content="light only">
+      <meta name="supported-color-schemes" content="light">
+      <meta name="x-apple-disable-message-reformatting">
+      <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+      <style>
+        @media screen {
+          .tg-r:checked ~ .tg-live { display:block !important; max-height:none !important; overflow:visible !important; }
+          .tg-r:checked ~ .tg-fb { display:none !important; }
+          .tg-r-moon:checked ~ .tg-live .tg-v-moon,
+          .tg-r-saturn:checked ~ .tg-live .tg-v-saturn,
+          .tg-r-jupiter:checked ~ .tg-live .tg-v-jupiter,
+          .tg-r-nebula:checked ~ .tg-live .tg-v-nebula { display:block !important; max-height:none !important; overflow:visible !important; }
+          .tg-r-moon:checked ~ .tg-live .tg-t-moon,
+          .tg-r-saturn:checked ~ .tg-live .tg-t-saturn,
+          .tg-r-jupiter:checked ~ .tg-live .tg-t-jupiter,
+          .tg-r-nebula:checked ~ .tg-live .tg-t-nebula { color:#ffffff !important; border-bottom-color:#ff6b57 !important; }
+          .tg-t:hover { color:#ffffff !important; }
+        }
+        @keyframes tg-focus { from { opacity:0.2; filter:blur(6px); } to { opacity:1; filter:blur(0); } }
+        @media screen and (prefers-reduced-motion: no-preference) {
+          .tg-r:checked ~ .tg-live .tg-v img { animation:tg-focus 0.9s ease-out; }
+        }
+      </style>
+    </mj-raw>
+  </mj-head>
+
+  <mj-body background-color="#11161f" width="600px">
+
+    <!-- Masthead -->
+    <mj-section padding="28px 24px 0">
+      <mj-group>
+        <mj-column width="60%" vertical-align="middle">
+          <mj-text font-size="15px" line-height="20px" letter-spacing="6px">FIELDSTOP</mj-text>
+        </mj-column>
+        <mj-column width="40%" vertical-align="middle">
+          <mj-text mj-class="kicker" align="right">SKY NOTES</mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section padding="22px 24px 0">
+      <mj-column>
+        <mj-divider border-width="1px" border-color="#262e3c" padding="0" />
+      </mj-column>
+    </mj-section>
+
+    <!-- Headline -->
+    <mj-section padding="34px 24px 0">
+      <mj-column>
+        <mj-text mj-class="kicker" color="#a3acbb">THURSDAY 17 DECEMBER &middot; LONDON</mj-text>
+        <mj-text css-class="h1" font-size="42px" line-height="46px" letter-spacing="-0.5px" padding="12px 0 0">Point it at the sky.<br>Here&rsquo;s what you&rsquo;ll&nbsp;see.</mj-text>
+        <mj-text css-class="lede" font-size="18px" line-height="28px" color="#b8c0cc" padding="18px 0 0">Four targets for tonight, shown the way they look through our 130&nbsp;mm starter telescope: smaller and softer than the photos online, and far better in&nbsp;person.</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- Live eyepiece: Apple Mail, Samsung Mail, Yahoo. Hidden unless the kinetic gate in the head opens it. -->
+    <mj-raw>
+<!--[if !mso]><!-->
+<input type="radio" name="tg" id="tg-moon" class="tg-r tg-r-moon" checked style="display:none;max-height:0;overflow:hidden;visibility:hidden;mso-hide:all;">
+<input type="radio" name="tg" id="tg-saturn" class="tg-r tg-r-saturn" style="display:none;max-height:0;overflow:hidden;visibility:hidden;mso-hide:all;">
+<input type="radio" name="tg" id="tg-jupiter" class="tg-r tg-r-jupiter" style="display:none;max-height:0;overflow:hidden;visibility:hidden;mso-hide:all;">
+<input type="radio" name="tg" id="tg-nebula" class="tg-r tg-r-nebula" style="display:none;max-height:0;overflow:hidden;visibility:hidden;mso-hide:all;">
+<div class="tg-live" style="display:none;max-height:0;overflow:hidden;mso-hide:all;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;margin:0 auto;">
+    <tr>
+      <td style="padding:36px 24px 0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:16px;font-weight:700;letter-spacing:2.5px;color:#ff6b57;">TAP A TARGET</td>
+    </tr>
+    <tr>
+      <td style="padding:10px 18px 0;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+          <tr>
+            <td width="25%" style="padding:0 6px;"><label for="tg-moon" class="tg-t tg-t-moon" style="display:block;padding:10px 0 9px;border-bottom:2px solid #262e3c;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:20px;color:#8d96a7;cursor:pointer;">Moon</label></td>
+            <td width="25%" style="padding:0 6px;"><label for="tg-saturn" class="tg-t tg-t-saturn" style="display:block;padding:10px 0 9px;border-bottom:2px solid #262e3c;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:20px;color:#8d96a7;cursor:pointer;">Saturn</label></td>
+            <td width="25%" style="padding:0 6px;"><label for="tg-jupiter" class="tg-t tg-t-jupiter" style="display:block;padding:10px 0 9px;border-bottom:2px solid #262e3c;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:20px;color:#8d96a7;cursor:pointer;">Jupiter</label></td>
+            <td width="25%" style="padding:0 6px;"><label for="tg-nebula" class="tg-t tg-t-nebula" style="display:block;padding:10px 0 9px;border-bottom:2px solid #262e3c;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:20px;color:#8d96a7;cursor:pointer;">Nebula</label></td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:0 24px;">
+
+        <div class="tg-v tg-v-moon" style="display:none;max-height:0;overflow:hidden;">
+          <img src="images/moon.jpg" width="340" alt="Eyepiece view of the Moon, 56% lit: craters crowd the shadow line along the left of the bright disc." style="display:block;width:100%;max-width:340px;height:auto;margin:28px auto 0;border:0;font-family:Georgia,'Times New Roman',serif;font-size:14px;line-height:20px;color:#a3acbb;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:440px;margin:0 auto;">
+            <tr><td colspan="2" style="padding:24px 0 0;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:34px;color:#ece6da;">The Moon</td></tr>
+            <tr><td colspan="2" style="padding:4px 0 20px;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:20px;font-style:italic;color:#a3acbb;">56% lit and growing</td></tr>
+            <tr><td width="92" valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:20px;font-weight:700;letter-spacing:2px;color:#ff6b57;">WHEN</td><td valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:20px;color:#ece6da;">From dusk. Sets at 12:55&nbsp;am.</td></tr>
+            <tr><td width="92" valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:20px;font-weight:700;letter-spacing:2px;color:#ff6b57;">WHERE</td><td valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:20px;color:#ece6da;">High in the south at 6&nbsp;pm.</td></tr>
+            <tr><td width="92" valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;border-bottom:1px solid #262e3c;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:20px;font-weight:700;letter-spacing:2px;color:#ff6b57;">EYEPIECE</td><td valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;border-bottom:1px solid #262e3c;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:20px;color:#ece6da;">10&nbsp;mm, 65&times;. The whole Moon fits.</td></tr>
+            <tr><td colspan="2" style="padding:16px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:25px;color:#b8c0cc;">Craters by the hundred along the shadow line, where the Sun is rising on the Moon. Bright enough to make you&nbsp;squint.</td></tr>
+          </table>
+        </div>
+
+        <div class="tg-v tg-v-saturn" style="display:none;max-height:0;overflow:hidden;">
+          <img src="images/saturn.jpg" width="340" alt="Eyepiece view of Saturn: a small pale-gold ball with its ring, alone in a black field." style="display:block;width:100%;max-width:340px;height:auto;margin:28px auto 0;border:0;font-family:Georgia,'Times New Roman',serif;font-size:14px;line-height:20px;color:#a3acbb;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:440px;margin:0 auto;">
+            <tr><td colspan="2" style="padding:24px 0 0;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:34px;color:#ece6da;">Saturn</td></tr>
+            <tr><td colspan="2" style="padding:4px 0 20px;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:20px;font-style:italic;color:#a3acbb;">1.37 billion km away</td></tr>
+            <tr><td width="92" valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:20px;font-weight:700;letter-spacing:2px;color:#ff6b57;">WHEN</td><td valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:20px;color:#ece6da;">From dusk until about 11&nbsp;pm.</td></tr>
+            <tr><td width="92" valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:20px;font-weight:700;letter-spacing:2px;color:#ff6b57;">WHERE</td><td valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:20px;color:#ece6da;">South at 7&nbsp;pm, a fist&rsquo;s width left of the&nbsp;Moon.</td></tr>
+            <tr><td width="92" valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;border-bottom:1px solid #262e3c;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:20px;font-weight:700;letter-spacing:2px;color:#ff6b57;">EYEPIECE</td><td valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;border-bottom:1px solid #262e3c;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:20px;color:#ece6da;">10&nbsp;mm with the Barlow,&nbsp;130&times;.</td></tr>
+            <tr><td colspan="2" style="padding:16px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:25px;color:#b8c0cc;">A small, pale-gold ball inside its rings. They&rsquo;re tilted only 6&deg; this year, so expect a slimmer ring than this. Titan shows as a faint star&nbsp;nearby.</td></tr>
+          </table>
+        </div>
+
+        <div class="tg-v tg-v-jupiter" style="display:none;max-height:0;overflow:hidden;">
+          <img src="images/jupiter.jpg" width="340" alt="Eyepiece view of Jupiter: a small cream disc with dark belts, and three of its moons in a line to the right." style="display:block;width:100%;max-width:340px;height:auto;margin:28px auto 0;border:0;font-family:Georgia,'Times New Roman',serif;font-size:14px;line-height:20px;color:#a3acbb;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:440px;margin:0 auto;">
+            <tr><td colspan="2" style="padding:24px 0 0;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:34px;color:#ece6da;">Jupiter</td></tr>
+            <tr><td colspan="2" style="padding:4px 0 20px;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:20px;font-style:italic;color:#a3acbb;">717 million km away</td></tr>
+            <tr><td width="92" valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:20px;font-weight:700;letter-spacing:2px;color:#ff6b57;">WHEN</td><td valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:20px;color:#ece6da;">Rises at 9&nbsp;pm. Best after midnight.</td></tr>
+            <tr><td width="92" valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:20px;font-weight:700;letter-spacing:2px;color:#ff6b57;">WHERE</td><td valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:20px;color:#ece6da;">Low in the east at 11&nbsp;pm, high in the south by 4&nbsp;am.</td></tr>
+            <tr><td width="92" valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;border-bottom:1px solid #262e3c;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:20px;font-weight:700;letter-spacing:2px;color:#ff6b57;">EYEPIECE</td><td valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;border-bottom:1px solid #262e3c;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:20px;color:#ece6da;">10&nbsp;mm with the Barlow,&nbsp;130&times;. All four moons fit.</td></tr>
+            <tr><td colspan="2" style="padding:16px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:25px;color:#b8c0cc;">A bright cream disc with two dark belts, and up to four moons in a line. They move: look again tomorrow night and they&rsquo;ll have changed&nbsp;places.</td></tr>
+          </table>
+        </div>
+
+        <div class="tg-v tg-v-nebula" style="display:none;max-height:0;overflow:hidden;">
+          <img src="images/orion-nebula.jpg" width="340" alt="Eyepiece view of the Orion Nebula: a soft grey glow around a knot of stars, with more stars scattered across the field." style="display:block;width:100%;max-width:340px;height:auto;margin:28px auto 0;border:0;font-family:Georgia,'Times New Roman',serif;font-size:14px;line-height:20px;color:#a3acbb;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:440px;margin:0 auto;">
+            <tr><td colspan="2" style="padding:24px 0 0;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:34px;color:#ece6da;">The Orion Nebula</td></tr>
+            <tr><td colspan="2" style="padding:4px 0 20px;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:20px;font-style:italic;color:#a3acbb;">1,344 light years away</td></tr>
+            <tr><td width="92" valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:20px;font-weight:700;letter-spacing:2px;color:#ff6b57;">WHEN</td><td valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:20px;color:#ece6da;">From 9&nbsp;pm. Highest at midnight.</td></tr>
+            <tr><td width="92" valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:20px;font-weight:700;letter-spacing:2px;color:#ff6b57;">WHERE</td><td valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:20px;color:#ece6da;">South-east at 10&nbsp;pm, just below Orion&rsquo;s&nbsp;belt.</td></tr>
+            <tr><td width="92" valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;border-bottom:1px solid #262e3c;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:20px;font-weight:700;letter-spacing:2px;color:#ff6b57;">EYEPIECE</td><td valign="top" style="padding:11px 0 10px;border-top:1px solid #262e3c;border-bottom:1px solid #262e3c;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:20px;color:#ece6da;">25&nbsp;mm, 26&times;.</td></tr>
+            <tr><td colspan="2" style="padding:16px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:25px;color:#b8c0cc;">A soft grey glow wrapped around four tight stars. Grey, not pink: the colour in photos needs a&nbsp;camera.</td></tr>
+          </table>
+        </div>
+
+      </td>
+    </tr>
+  </table>
+</div>
+<!--<![endif]--><!-- end of live eyepiece -->
+    </mj-raw>
+
+    <!-- Fallback: Gmail, Outlook and anything without :checked. Hidden by the gate when the live block is on. -->
+    <mj-section css-class="tg-fb" padding="40px 24px 0">
+      <mj-column>
+        <mj-text mj-class="kicker" align="center">TONIGHT&rsquo;S FOUR TARGETS</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section css-class="tg-fb" padding="22px 6px 0">
+      <mj-column padding="0 0 28px">
+        <mj-image src="images/moon.jpg" width="240px" alt="Eyepiece view of the Moon, 56% lit: craters crowd the shadow line along the left of the bright disc." />
+        <mj-text mj-class="name">The Moon</mj-text>
+        <mj-text mj-class="sub">56% lit and growing</mj-text>
+        <mj-text mj-class="facts"><span style="font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:#ff6b57;">WHEN</span>&nbsp; From dusk. Sets at 12:55&nbsp;am.<br><span style="font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:#ff6b57;">WHERE</span>&nbsp; High in the south at 6&nbsp;pm.<br><span style="font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:#ff6b57;">EYEPIECE</span>&nbsp; 10&nbsp;mm, 65&times;. The whole Moon&nbsp;fits.</mj-text>
+        <mj-text mj-class="see">Craters by the hundred along the shadow line, where the Sun is rising on the Moon. Bright enough to make you&nbsp;squint.</mj-text>
+      </mj-column>
+      <mj-column padding="0 0 28px">
+        <mj-image src="images/saturn.jpg" width="240px" alt="Eyepiece view of Saturn: a small pale-gold ball with its ring, alone in a black field." />
+        <mj-text mj-class="name">Saturn</mj-text>
+        <mj-text mj-class="sub">1.37 billion km away</mj-text>
+        <mj-text mj-class="facts"><span style="font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:#ff6b57;">WHEN</span>&nbsp; From dusk until about 11&nbsp;pm.<br><span style="font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:#ff6b57;">WHERE</span>&nbsp; South at 7&nbsp;pm, a fist&rsquo;s width left of the&nbsp;Moon.<br><span style="font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:#ff6b57;">EYEPIECE</span>&nbsp; 10&nbsp;mm with the Barlow,&nbsp;130&times;.</mj-text>
+        <mj-text mj-class="see">A small, pale-gold ball inside its rings. They&rsquo;re tilted only 6&deg; this year, so expect a slimmer ring than this. Titan shows as a faint star&nbsp;nearby.</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section css-class="tg-fb" padding="0 6px">
+      <mj-column padding="0 0 28px">
+        <mj-image src="images/jupiter.jpg" width="240px" alt="Eyepiece view of Jupiter: a small cream disc with dark belts, and three of its moons in a line to the right." />
+        <mj-text mj-class="name">Jupiter</mj-text>
+        <mj-text mj-class="sub">717 million km away</mj-text>
+        <mj-text mj-class="facts"><span style="font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:#ff6b57;">WHEN</span>&nbsp; Rises at 9&nbsp;pm. Best after midnight.<br><span style="font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:#ff6b57;">WHERE</span>&nbsp; Low in the east at 11&nbsp;pm, high in the south by 4&nbsp;am.<br><span style="font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:#ff6b57;">EYEPIECE</span>&nbsp; 10&nbsp;mm with the Barlow,&nbsp;130&times;. All four moons&nbsp;fit.</mj-text>
+        <mj-text mj-class="see">A bright cream disc with two dark belts, and up to four moons in a line. They move: look again tomorrow night and they&rsquo;ll have changed&nbsp;places.</mj-text>
+      </mj-column>
+      <mj-column padding="0 0 28px">
+        <mj-image src="images/orion-nebula.jpg" width="240px" alt="Eyepiece view of the Orion Nebula: a soft grey glow around a knot of stars, with more stars scattered across the field." />
+        <mj-text mj-class="name">The Orion Nebula</mj-text>
+        <mj-text mj-class="sub">1,344 light years away</mj-text>
+        <mj-text mj-class="facts"><span style="font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:#ff6b57;">WHEN</span>&nbsp; From 9&nbsp;pm. Highest at midnight.<br><span style="font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:#ff6b57;">WHERE</span>&nbsp; South-east at 10&nbsp;pm, just below Orion&rsquo;s&nbsp;belt.<br><span style="font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:#ff6b57;">EYEPIECE</span>&nbsp; 25&nbsp;mm, 26&times;.</mj-text>
+        <mj-text mj-class="see">A soft grey glow wrapped around four tight stars. Grey, not pink: the colour in photos needs a&nbsp;camera.</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- The telescope on sale -->
+    <mj-section padding="48px 0 0">
+      <mj-column>
+        <mj-image src="images/telescope.jpg" width="600px" href="https://example.com/fieldstop-130" alt="The Fieldstop 130 reflector on its tripod, a silhouette against the last light of dusk." />
+      </mj-column>
+    </mj-section>
+    <mj-section padding="30px 24px 0">
+      <mj-column>
+        <mj-text mj-class="kicker">SEE IT FOR YOURSELF</mj-text>
+        <mj-text font-size="32px" line-height="36px" padding="8px 0 0">Fieldstop 130</mj-text>
+        <mj-text font-size="17px" line-height="27px" color="#b8c0cc" padding="12px 0 0">A 130&nbsp;mm reflector on a steady tripod, with the 25&nbsp;mm and 10&nbsp;mm eyepieces and the 2&times; Barlow named above. Out of the box and pointed at the Moon in twenty&nbsp;minutes.</mj-text>
+        <mj-text font-family="Arial, Helvetica, sans-serif" font-size="12px" line-height="18px" color="#a3acbb" letter-spacing="0.5px" padding="14px 0 0">130&nbsp;mm mirror &middot; 650&nbsp;mm focal length &middot; 26&times; to&nbsp;130&times;</mj-text>
+        <mj-text padding="22px 0 0" font-size="30px" line-height="34px">&pound;219</mj-text>
+        <mj-text padding="2px 0 0" font-size="15px" line-height="22px" font-style="italic" color="#a3acbb">Was &pound;279. Until Sunday 20&nbsp;December.</mj-text>
+        <mj-button href="https://example.com/fieldstop-130" align="left" background-color="#ff6b57" color="#11161f" font-family="Arial, Helvetica, sans-serif" font-size="15px" font-weight="700" letter-spacing="0.5px" inner-padding="15px 28px" border-radius="3px" padding="22px 0 0">Shop the Fieldstop 130</mj-button>
+        <mj-text font-family="Arial, Helvetica, sans-serif" font-size="13px" line-height="20px" color="#a3acbb" padding="14px 0 0">Free delivery. Order by 20&nbsp;December to have it before&nbsp;Christmas.</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- Footer -->
+    <mj-section padding="48px 24px 44px">
+      <mj-column>
+        <mj-divider border-width="1px" border-color="#262e3c" padding="0 0 22px" />
+        <mj-text font-family="Arial, Helvetica, sans-serif" font-size="12px" line-height="19px" color="#8d96a7">FIELDSTOP &middot; Telescopes for first nights out<br>41 Blackheath Rise, London SE10 8QY, United Kingdom<br><br>Times are for London (GMT) on Thursday 17 December 2026. Eyepiece views are real photos taken through small telescopes; Saturn and Jupiter are shown about five times larger than they look in the eyepiece.<br><br>You get Sky Notes because you asked for them. <a href="https://example.com/unsubscribe" target="_blank" style="color:#8d96a7;text-decoration:underline;">Unsubscribe</a></mj-text>
+      </mj-column>
+    </mj-section>
+
+  </mj-body>
+</mjml>
